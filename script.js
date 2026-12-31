@@ -15,43 +15,75 @@
     return h12 + (mm ? ':' + String(mm).padStart(2, '0') : '') + (h < 12 ? 'am' : 'pm');
   };
 
-  // Time now in Houston.
+  // Time now in Houston, plus the calendar date so holidays can be skipped.
   const houston = () => {
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/Chicago', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      timeZone: 'America/Chicago', year: 'numeric', month: 'numeric', day: 'numeric',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
     }).formatToParts(new Date()).map(x => [x.type, x.value]));
-    return { day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), now: +p.hour * 60 + +p.minute };
+    const date = new Date(Date.UTC(+p.year, +p.month - 1, +p.day));
+    return { date, day: date.getUTCDay(), now: +p.hour * 60 + +p.minute };
+  };
+  const addDays = (date, n) => new Date(date.getTime() + n * 864e5);
+  // US holidays the lunch special skips ("holidays excluded" on the restaurant's menu).
+  const nth = (y, m, wd, n) => { // n-th weekday of a month; n = -1 for the last one
+    if (n > 0) { const first = new Date(Date.UTC(y, m, 1)).getUTCDay(); return 1 + ((wd - first + 7) % 7) + (n - 1) * 7; }
+    const last = new Date(Date.UTC(y, m + 1, 0)); return last.getUTCDate() - ((last.getUTCDay() - wd + 7) % 7);
+  };
+  const holiday = date => {
+    const y = date.getUTCFullYear(), m = date.getUTCMonth(), d = date.getUTCDate();
+    const list = [[0, 1, "New Year's Day"], [4, nth(y, 4, 1, -1), 'Memorial Day'], [6, 4, 'the Fourth of July'],
+      [8, nth(y, 8, 1, 1), 'Labor Day'], [10, nth(y, 10, 4, 4), 'Thanksgiving'],
+      [11, 25, 'Christmas Day']];
+    const hit = list.find(([hm, hd]) => hm === m && hd === d);
+    return hit ? hit[2] : null;
   };
   // Opening hours and lunch special, in minutes after midnight. Edit here if the hours change.
   const OPEN = d => (d === 0 || d === 6) ? [720, 1260] : [660, 1260];
   const LUNCH = d => d === 0 ? null : d === 6 ? [690, 870] : [660, 870];
+  const lunchOn = date => holiday(date) ? null : LUNCH(date.getUTCDay());
+  const dayName = (date, today) => {
+    const diff = Math.round((date - today) / 864e5);
+    if (diff === 1) return 'tomorrow';
+    const name = DAYS[date.getUTCDay()];
+    return diff < 7 ? name : name + ', ' + date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
+  };
 
   const status = () => {
-    const { day, now } = houston();
+    const { date, day, now } = houston();
     const [o, c] = OPEN(day);
     const open = now >= o && now < c;
     const el = $('#openNow');
-    el.textContent = open ? `Open now until ${clock(c)}`
-      : now < o ? `Closed now. Opens today at ${clock(o)}`
-      : `Closed now. Opens tomorrow at ${clock(OPEN((day + 1) % 7)[0])}`;
-    el.classList.toggle('is-open', open);
+    const hol = holiday(date);
+    if (hol) {
+      el.textContent = `It's ${hol}, so hours may differ. Please call to check.`;
+      el.classList.remove('is-open');
+    } else {
+      const tmr = addDays(date, 1), tHol = holiday(tmr);
+      el.textContent = open ? `Open now until ${clock(c)}`
+        : now < o ? `Closed now. Opens today at ${clock(o)}`
+        : tHol ? `Closed now. Tomorrow is ${tHol}, so please call to check hours.`
+        : `Closed now. Opens tomorrow at ${clock(OPEN((day + 1) % 7)[0])}`;
+      el.classList.toggle('is-open', open);
+    }
     $$('.hours tr').forEach(tr => tr.classList.toggle('today', tr.dataset.d.split(' ').includes(String(day))));
 
-    // The lunch clock: how long the $10.95 lunch has left, or when it comes back.
+    // The lunch clock: how long the $10.95 lunch has left, or when it comes back. Skips holidays.
     const line = $('#lunchLine'), fill = $('#lunchFill');
-    const l = LUNCH(day);
+    const l = lunchOn(date);
+    const usual = 'Monday to Friday 11am to 2:30pm, Saturday 11:30am to 2:30pm. Not on holidays.';
     if (l && now >= l[0] && now < l[1]) {
       const left = l[1] - now, h = Math.floor(left / 60), m = left % 60;
       line.innerHTML = `<span class="big">Lunch special is on now</span>${h ? h + ' hr ' : ''}${m} min left, until ${clock(l[1])}`;
       fill.style.width = ((now - l[0]) / (l[1] - l[0]) * 100) + '%';
     } else {
-      let d = day;
       if (l && now < l[0]) {
         line.innerHTML = `<span class="big">Lunch special starts at ${clock(l[0])}</span>Today, ${DAYS[day]}, until ${clock(l[1])}`;
       } else {
-        do { d = (d + 1) % 7; } while (!LUNCH(d));
-        const when = d === (day + 1) % 7 ? 'tomorrow' : DAYS[d];
-        line.innerHTML = `<span class="big">Lunch special is back ${when} at ${clock(LUNCH(d)[0])}</span>Monday to Friday 11am to 2:30pm, Saturday 11:30am to 2:30pm`;
+        let d = date, nl = null;
+        for (let i = 1; i <= 14 && !nl; i++) { d = addDays(date, i); nl = lunchOn(d); }
+        const why = hol ? `No lunch special today for ${hol}. ` : '';
+        line.innerHTML = `<span class="big">Lunch special is back ${dayName(d, date)} at ${clock(nl[0])}</span>${why}${usual}`;
       }
       fill.style.width = '0';
     }
