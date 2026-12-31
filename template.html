@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morningside Thai | Family Thai restaurant by the Texas Medical Center (design preview)</title>
+<meta name="description" content="Family-run Thai cooking at 2473 S Braeswood Blvd, Houston, since 1985. Full menu with prices, $10.95 weekday lunch, pickup, delivery and party trays for Medical Center teams. (713) 661-4400.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14295e">
+<meta property="og:title" content="Morningside Thai: a new website, design preview">
+<meta property="og:description" content="Full menu, lunch special, catering trays. Prepared by Lonestar Web Studios.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://static.spotapps.co/spots/61/d9da4f3b0c4f71a98851fbd30d0cae/full">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- A rim pattern drawn after the blue-and-white bowls the restaurant serves in. -->
+    <pattern id="rim" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 22 Q12 2 24 22 Q36 2 48 22" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <circle cx="24" cy="9" r="3" fill="currentColor"/><circle cx="0" cy="9" r="3" fill="currentColor"/><circle cx="48" cy="9" r="3" fill="currentColor"/>
+      <path d="M12 22 l0 -6 M36 22 l0 -6" stroke="currentColor" stroke-width="2"/>
+    </pattern>
+  </defs>
+</svg>
+<a class="skip" href="#menu">Skip to menu</a>
+<p class="preview">Design preview prepared for Morningside Thai by Lonestar Web Studios. This is not the restaurant's official website.</p>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true">M</span><span>Morningside Thai</span></a>
+  <nav aria-label="Primary">
+    <a href="#lunch">Lunch</a>
+    <a href="#menu">Menu</a>
+    <a href="#catering">Catering</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="navtel" href="tel:+17136614400">(713) 661-4400</a>
+  <a class="btn" href="https://order.toasttab.com/online/morningside-thai-restaurant" target="_blank" rel="noopener">Order pickup</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="open" id="openNow">Open Monday to Friday 11am to 9pm, weekends noon to 9pm</p>
+    <h1>Family Thai cooking by the Medical Center, since 1985</h1>
+    <p class="lede">Homemade curries, Pad Thai and Drew's Chicken on South Braeswood, a few minutes from the Texas Medical Center and NRG.</p>
+    <p class="actions">
+      <a class="btn" href="https://order.toasttab.com/online/morningside-thai-restaurant" target="_blank" rel="noopener">Order pickup or delivery</a>
+      <a class="btn ghost" href="#menu">See the menu</a>
+    </p>
+    <p class="hero-note">Free parking lot. Party trays for offices and teams.</p>
+  </div>
+  <figure class="hero-photo">
+    <img src="https://static.spotapps.co/spots/61/d9da4f3b0c4f71a98851fbd30d0cae/full" width="800" height="800" fetchpriority="high" alt="Red, yellow and green curries with jasmine rice in blue-and-white bowls">
+  </figure>
+</section>
+<svg class="rim" aria-hidden="true" focusable="false"><rect width="100%" height="24" fill="url(#rim)"/></svg>
+
+<section class="lunch" id="lunch" aria-labelledby="lunchH">
+  <div class="wrap">
+    <div class="lunch-head">
+      <p class="kicker">Lunch special</p>
+      <h2 id="lunchH">Lunch from $10.95, in and out on a break</h2>
+      <div class="clock" id="lunchClock" role="status">
+        <p class="clock-line" id="lunchLine">Monday to Friday 11am to 2:30pm, Saturday 11:30am to 2:30pm</p>
+        <div class="clock-bar" aria-hidden="true"><span id="lunchFill"></span></div>
+      </div>
+      <p>To go, every lunch comes with a crispy vegetable roll. Dine in and you also get the soup of the day. Holidays excluded.</p>
+      <p class="addons">Add a crispy roll $1.50, soup $2, fried egg $2 or fried rice $3.</p>
+      <p><a class="btn light" href="https://order.toasttab.com/online/morningside-thai-restaurant" target="_blank" rel="noopener">Order lunch ahead</a></p>
+    </div>
+    <div class="lunch-list">{{LUNCH}}</div>
+  </div>
+</section>
+
+<section class="start" aria-labelledby="startH">
+  <div class="wrap">
+    <h2 id="startH">Start with these</h2>
+    <ul class="cards">{{START}}</ul>
+  </div>
+</section>
+
+<section class="section menu" id="menu" aria-labelledby="menuH">
+  <div class="wrap">
+    <h2 id="menuH">The menu</h2>
+    <p class="sub">Dishes marked <span class="pro">your protein</span> come with a choice of {{PROTEINS}}. Some choices cost more. Prices from the restaurant's menu page, December 2026.</p>
+    <div class="tools">
+      <label class="search">Find a dish <input type="search" id="q" placeholder="curry, basil, shrimp" autocomplete="off"></label>
+    </div>
+    <div class="menu-body">
+      <div class="tabs" id="tabs" role="group" aria-label="Menu sections">{{TABS}}</div>
+      <div>
+        <p class="count" id="count" role="status"></p>
+        <div id="cats">{{MENU}}</div>
+        <button type="button" class="next" id="nextCat" hidden></button>
+      </div>
+    </div>
+    <p class="fine">Please tell your server about any allergies or dietary needs. Gluten-free versions of many noodle and house dishes on request.</p>
+  </div>
+</section>
+
+<section class="section catering" id="catering" aria-labelledby="catH">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="kicker">Catering</p>
+        <h2 id="catH">Feeding a team, a lab or a call room?</h2>
+        <p>Party trays for meetings, residents' lunches and game days. Pick trays below, see the total, and send the order to the restaurant in one email.</p>
+        <form class="guests" id="guestForm" hidden>
+          <label for="guests">How many people?</label>
+          <span><input type="number" id="guests" min="5" max="200" value="20" inputmode="numeric" required>
+          <button class="btn" type="submit">Suggest trays</button></span>
+          <small>A starting point only: one main tray per 8 people, rolls for everyone, rice and a drink. The restaurant will tell you how far each tray goes.</small>
+        </form>
+        <p><a class="btn outline" href="tel:+17136614400">Call about catering</a></p>
+      </div>
+      <img src="https://static.spotapps.co/spots/86/85f57785b546f892b654164e6ed39d/full" width="800" height="800" loading="lazy" alt="A table of Morningside Thai dishes">
+    </div>
+    <div class="trays" id="trays">{{CATERING}}</div>
+    <div class="order" id="order" hidden>
+      <div class="order-sum">
+        <p><strong id="orderTotal">$0.00</strong> <span id="orderCount"></span></p>
+        <p id="orderNote" role="status">Food total before tax and delivery. The restaurant confirms the final price.</p>
+      </div>
+      <p class="order-actions">
+        <a class="btn" id="orderEmail" href="#catering">Email this order</a>
+        <button type="button" class="btn light" id="orderCopy">Copy</button>
+        <button type="button" class="textbtn" id="orderClear">Clear</button>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews" aria-labelledby="revH">
+  <div class="wrap">
+    <div class="score">
+      <h2 id="revH">What regulars say</h2>
+      <p class="rate"><strong>4.4</strong> out of 5 on Google</p>
+      <p>1,308 reviews as of December 31, 2026</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&query=Morningside+Thai+Restaurant&query_place_id=ChIJbUn3_0HAQIYR0Nb7kH9Uq6Q" target="_blank" rel="noopener">Read them on Google</a></p>
+    </div>
+    <div class="quotes">
+      <figure class="lead">
+        <blockquote>“I grew up eating this restaurant and I can honestly say that no other thai restaurant is as good as this one!! I order their cheese rolls EVERY time I go.”</blockquote>
+        <figcaption>Sandra S., Yelp</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“Delicious authentic thai food. Literally every dish (i've tried a lot) is good.”</blockquote>
+        <figcaption>Rebecca N., Yelp</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“It's a cute, quiet restaurant. Parking is plenty and easy.”</blockquote>
+        <figcaption>Seema J., Yelp</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="visit" aria-labelledby="visitH">
+  <div class="wrap visit">
+    <div>
+      <h2 id="visitH">Visit us</h2>
+      <address>2473 South Braeswood Blvd., Suite A<br>Houston, TX 77030</address>
+      <p class="phone"><a href="tel:+17136614400">(713) 661-4400</a></p>
+      <table class="hours">
+        <caption>Hours</caption>
+        <tbody>
+          <tr data-d="1 2 3 4 5"><th scope="row">Monday to Friday</th><td>11am to 9pm</td></tr>
+          <tr data-d="0 6"><th scope="row">Saturday and Sunday</th><td>Noon to 9pm</td></tr>
+        </tbody>
+      </table>
+      <p class="actions">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Morningside+Thai+Restaurant&destination_place_id=ChIJbUn3_0HAQIYR0Nb7kH9Uq6Q" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn outline" href="mailto:Morningsidethai.tx@gmail.com">Email us</a>
+      </p>
+      <p>Between the Medical Center and NRG Stadium, with a free parking lot. Reservations, gift cards and events through the restaurant.</p>
+      <p>Follow along on <a href="https://www.instagram.com/morningsidethai_htx" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.facebook.com/234687846398435" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.yelp.com/biz/morningside-thai-houston-3" target="_blank" rel="noopener">Yelp</a>.</p>
+    </div>
+    <div class="map">
+      <iframe title="Map to Morningside Thai" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Morningside+Thai+Restaurant,+2473+S+Braeswood+Blvd,+Houston,+TX+77030&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="rim light" aria-hidden="true" focusable="false"><rect width="100%" height="24" fill="url(#rim)"/></svg>
+  <p><strong>Morningside Thai</strong></p>
+  <p>2473 South Braeswood Blvd., Suite A, Houston, TX 77030. <a href="tel:+17136614400">(713) 661-4400</a></p>
+  <p class="fine">Design preview by Lonestar Web Studios. Photos and menu come from morningsidethai.com, tray prices from the restaurant's online ordering, the rating from Google and quotes from Yelp, all on December 31, 2026. The owner should confirm everything before launch. <a href="mailto:lonestarwebstudios@gmail.com">lonestarwebstudios@gmail.com</a></p>
+</footer>
+
+<nav class="mbar" aria-label="Quick actions">
+  <a href="tel:+17136614400">Call</a>
+  <a href="https://order.toasttab.com/online/morningside-thai-restaurant" target="_blank" rel="noopener">Order</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Morningside+Thai+Restaurant&destination_place_id=ChIJbUn3_0HAQIYR0Nb7kH9Uq6Q" target="_blank" rel="noopener">Directions</a>
+</nav>
+<script src="script.js"></script>
+</body>
+</html>
