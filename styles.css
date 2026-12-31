@@ -185,3 +185,6 @@ footer .fine{color:#aebbdd;max-width:80ch;margin:16px auto 0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Photos keep their round, plate shape: the img height attribute would otherwise win over aspect-ratio. */
+.cards img,.split img{height:auto}
